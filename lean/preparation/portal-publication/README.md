@@ -47,3 +47,57 @@ The portal freezes the statement below and registers the exact [Lean target](../
     \lvert\partial_x^\alpha\partial_t^m f(x,t)\rvert\le C_{\alpha,m,K}(1+\lvert x\rvert+t)^{-K}
     \quad\text{for all }x\in\mathbb{R}^3,\ t\ge 0.
     $$
+
+## Source attribution
+
+Authors: Charles L. Fefferman
+
+Location: Page 2, alternative C, equations 1–7.
+
+OpenAI, Finite Time Blowup for Navier–Stokes, Theorem 1.1, proves this whole-space alternative with zero initial velocity and a smooth force of compact space-time support.
+
+Previous manuscript commit: `37edafc3bf359e47a87930fba89c4313338e28b8`
+
+## 中文题名
+
+带外力的三维 Navier–Stokes 全空间解失效
+
+## 中文题面
+
+对每个黏性系数 $\nu>0$，构造满足下述条件的初始速度 $u_0$ 和外力 $f$，使得全空间上不存在动能一致有界的全局光滑解。
+
+记 $u_0(x)$ 为初始速度，$f(x,t)$ 为外力，$u(x,t)\in\mathbb{R}^3$ 为速度，$p(x,t)\in\mathbb{R}$ 为压力。对 $x\in\mathbb{R}^3$ 和 $t\ge 0$，方程与初始条件为
+
+$$
+\partial_t u+(u\cdot\nabla_x)u=\nu\Delta_x u-\nabla_x p+f,\qquad
+\nabla_x\cdot u=0,\qquad u(x,0)=u_0(x).
+$$
+
+其中 $\Delta_x$ 对速度的各分量施加空间拉普拉斯算子。全局光滑解满足 $u,p\in C^\infty(\mathbb{R}^3\times[0,\infty))$，光滑性包括 $t=0$。
+
+全空间解还须满足动能一致有界。存在有限常数 $E$，使得
+$$
+\int_{\mathbb{R}^3}\lvert u(x,t)\rvert^2\,dx<E \quad(t\ge 0)
+$$
+
+这是克雷原题四个选项中的分支 C。
+
+## 中文假设
+
+黏性系数 $\nu$ 为正实数。
+
+初始速度 $u_0:\mathbb{R}^3\to\mathbb{R}^3$ 光滑且无散。对每个多重指标 $\alpha$ 和每个非负整数 $K$，存在常数 $C_{\alpha,K}$，使得
+$$
+\lvert\partial_x^\alpha u_0(x)\rvert\le C_{\alpha,K}(1+\lvert x\rvert)^{-K}
+\quad(x\in\mathbb{R}^3)
+$$
+
+外力 $f:\mathbb{R}^3\times[0,\infty)\to\mathbb{R}^3$ 光滑。对每个空间多重指标 $\alpha$ 及非负整数 $m,K$，存在常数 $C_{\alpha,m,K}$，使得
+$$
+\lvert\partial_x^\alpha\partial_t^m f(x,t)\rvert\le C_{\alpha,m,K}(1+\lvert x\rvert+t)^{-K}
+\quad(x\in\mathbb{R}^3,\ t\ge 0)
+$$
+
+## 中文来源说明
+
+Charles L. Fefferman，《Navier–Stokes 方程的存在性与光滑性》，克雷数学研究所正式题目说明，第 2 页分支 C。
