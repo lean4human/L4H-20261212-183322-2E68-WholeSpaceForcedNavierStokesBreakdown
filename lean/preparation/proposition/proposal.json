@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $x\\in\\mathbb{R}^3$ and $t\\ge 0$, the equations and initial condition are",
+      "id": "space-and-time",
+      "lean_fragment": "abbrev ClayNSSpace := EuclideanSpace ℝ (Fin 3)\n\ndef clayNSSpacetime : Set (ClayNSSpace × ℝ) :=\n  Set.univ ×ˢ Set.Ici (0 : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial velocity $u_0:\\mathbb{R}^3\\to\\mathbb{R}^3$ is smooth and divergence-free",
+      "id": "smooth-solenoidal-initial-velocity",
+      "lean_fragment": "def clayNSDivergenceFree (v : ClayNSSpace → ClayNSSpace) : Prop :=\n  ∀ x, (fderiv ℝ v x).trace ℝ ClayNSSpace = 0\n\ndef clayNSInitial (u₀ : ClayNSSpace → ClayNSSpace) : Prop :=\n  ContDiff ℝ ∞ u₀ ∧ clayNSDivergenceFree u₀",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\partial_t u+(u\\cdot\\nabla_x)u=\\nu\\Delta_x u-\\nabla_x p+f,\\qquad",
+      "id": "momentum-equation",
+      "lean_fragment": "  ∀ x, ∀ t ≥ 0,\n    derivWithin (fun s => v x s) (Set.Ici 0) t + fderiv ℝ (fun y => v y t) x (v x t) =\n      ν • Δ (fun y => v y t) x - gradient (fun y => p y t) x + f x t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\nabla_x\\cdot u=0,\\qquad u(x,0)=u_0(x).",
+      "id": "incompressibility-and-initial-trace",
+      "lean_fragment": "  (∀ t ≥ 0, clayNSDivergenceFree (fun x => v x t)) ∧\n  (∀ x, v x 0 = u₀ x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A global smooth solution has $u,p\\in C^\\infty(\\mathbb{R}^3\\times[0,\\infty))$, with smoothness up to $t=0$.",
+      "id": "joint-smoothness",
+      "lean_fragment": "  ContDiffOn ℝ ∞ (fun z : ClayNSSpace × ℝ => v z.1 z.2) clayNSSpacetime ∧\n  ContDiffOn ℝ ∞ (fun z : ClayNSSpace × ℝ => p z.1 z.2) clayNSSpacetime ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial velocity $u_0:\\mathbb{R}^3\\to\\mathbb{R}^3$ is smooth and divergence-free. For every multi-index $\\alpha$ and every nonnegative integer $K$, a constant $C_{\\alpha,K}$ satisfies\n$$\n\\lvert\\partial_x^\\alpha u_0(x)\\rvert\\le C_{\\alpha,K}(1+\\lvert x\\rvert)^{-K}\n\\quad\\text{for all }x\\in\\mathbb{R}^3.\n$$",
+      "id": "rapid-decay-of-initial-data",
+      "lean_fragment": "def clayNSWholeSpaceInitial (u₀ : ClayNSSpace → ClayNSSpace) : Prop :=\n  clayNSInitial u₀ ∧\n  ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x,\n    ‖iteratedFDeriv ℝ m u₀ x‖ ≤ C / Real.rpow (1 + ‖x‖) K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The whole-space solution must also have uniformly bounded kinetic energy. There must be a finite constant $E$ with\n$$\n\\int_{\\mathbb{R}^3}\\lvert u(x,t)\\rvert^2\\,dx<E \\quad\\text{for all }t\\ge 0.\n$$",
+      "id": "uniformly-bounded-kinetic-energy",
+      "lean_fragment": "  ∃ E : ℝ, ∀ t ≥ 0,\n      MemLp (fun x => ‖v x t‖) 2 volume ∧ (∫ x : ClayNSSpace, ‖v x t‖ ^ 2) < E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The force $f:\\mathbb{R}^3\\times[0,\\infty)\\to\\mathbb{R}^3$ is smooth. For every spatial multi-index $\\alpha$ and nonnegative integers $m,K$, a constant $C_{\\alpha,m,K}$ satisfies\n$$\n\\lvert\\partial_x^\\alpha\\partial_t^m f(x,t)\\rvert\\le C_{\\alpha,m,K}(1+\\lvert x\\rvert+t)^{-K}\n\\quad\\text{for all }x\\in\\mathbb{R}^3,\\ t\\ge 0.\n$$",
+      "id": "space-time-decaying-force",
+      "lean_fragment": "def clayNSWholeSpaceForce (f : ClayNSSpace → ℝ → ClayNSSpace) : Prop :=\n  ContDiffOn ℝ ∞ (fun z : ClayNSSpace × ℝ => f z.1 z.2) clayNSSpacetime ∧\n  ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ∀ t ≥ 0,\n    ‖iteratedFDerivWithin ℝ m (fun z : ClayNSSpace × ℝ => f z.1 z.2)\n        clayNSSpacetime (x, t)‖ ≤ C / Real.rpow (1 + ‖x‖ + t) K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every viscosity $\\nu>0$, exhibit an admissible initial velocity $u_0$ and external force $f$ for which there is no global smooth whole-space solution with uniformly bounded kinetic energy.",
+      "id": "viscosity-and-breakdown-quantifiers",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ν : ℝ, 0 < ν →\n    ∃ (u₀ : ClayNSSpace → ClayNSSpace) (f : ClayNSSpace → ℝ → ClayNSSpace),\n      clayNSWholeSpaceInitial u₀ ∧ clayNSWholeSpaceForce f ∧ ¬ clayNSWholeSpaceSolution ν u₀ f",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8cfde9df4a96f6028bd09e21071642c6d9e4705b",
+  "reading": {
+    "en": {
+      "contribution": "This entry expresses in Lean that admissible initial motion and forcing can rule out every global smooth solution with a uniform energy bound.",
+      "credit": "Charles L. Fefferman wrote the official Clay problem description. Theorem 1.1 of OpenAI’s Finite Time Blowup for Navier–Stokes gives a whole-space example starting from rest with a force confined to a bounded region of space and time. The Formal Conjectures Authors supplied the upstream formal statement.",
+      "motivation": "Can a smooth force that dies away rapidly in space and time prevent global smooth motion with bounded kinetic energy in a viscous fluid?",
+      "statement": "For every viscosity $\\nu>0$, exhibit an admissible initial velocity $u_0$ and external force $f$ for which there is no global smooth whole-space solution with uniformly bounded kinetic energy.\n\nWrite $u_0(x)$ for the initial velocity, $f(x,t)$ for the external force, $u(x,t)\\in\\mathbb{R}^3$ for the velocity and $p(x,t)\\in\\mathbb{R}$ for the pressure. For $x\\in\\mathbb{R}^3$ and $t\\ge 0$, the equations and initial condition are\n\n$$\n\\partial_t u+(u\\cdot\\nabla_x)u=\\nu\\Delta_x u-\\nabla_x p+f,\\qquad\n\\nabla_x\\cdot u=0,\\qquad u(x,0)=u_0(x).\n$$\n\nHere $\\Delta_x$ is the spatial Laplacian applied to each velocity component. A global smooth solution has $u,p\\in C^\\infty(\\mathbb{R}^3\\times[0,\\infty))$, with smoothness up to $t=0$.\n\nThe whole-space solution must also have uniformly bounded kinetic energy. There must be a finite constant $E$ with\n$$\n\\int_{\\mathbb{R}^3}\\lvert u(x,t)\\rvert^2\\,dx<E \\quad\\text{for all }t\\ge 0.\n$$\n\nThis statement is alternative C of the four alternatives in the Clay problem.",
+      "title": "Breakdown of forced three-dimensional Navier–Stokes solutions on the whole space"
+    },
+    "zh": {
+      "contribution": "本条目用 Lean 表达合格的初始速度和外力可以排除所有动能一致有界的全局光滑解。",
+      "credit": "Charles L. Fefferman 撰写了克雷数学研究所的正式题目说明。OpenAI 的《Navier–Stokes 方程的有限时间爆破》定理 1.1 给出了从静止开始的全空间实例，外力仅在有限的时空区域内作用。Formal Conjectures 作者提供了上游形式化陈述。",
+      "motivation": "在三维全空间中，随距离和时间快速衰减的光滑外力，能否使黏性流体失去全局光滑且动能有统一上界的解？",
+      "statement": "对每个黏性系数 $\\nu>0$，构造满足下述条件的初始速度 $u_0$ 和外力 $f$，使得全空间上不存在动能一致有界的全局光滑解。\n\n记 $u_0(x)$ 为初始速度，$f(x,t)$ 为外力，$u(x,t)\\in\\mathbb{R}^3$ 为速度，$p(x,t)\\in\\mathbb{R}$ 为压力。对 $x\\in\\mathbb{R}^3$ 和 $t\\ge 0$，方程与初始条件为\n\n$$\n\\partial_t u+(u\\cdot\\nabla_x)u=\\nu\\Delta_x u-\\nabla_x p+f,\\qquad\n\\nabla_x\\cdot u=0,\\qquad u(x,0)=u_0(x).\n$$\n\n其中 $\\Delta_x$ 对速度的各分量施加空间拉普拉斯算子。全局光滑解满足 $u,p\\in C^\\infty(\\mathbb{R}^3\\times[0,\\infty))$，光滑性包括 $t=0$。\n\n全空间解还须满足动能一致有界。存在有限常数 $E$，使得\n$$\n\\int_{\\mathbb{R}^3}\\lvert u(x,t)\\rvert^2\\,dx<E \\quad(t\\ge 0)\n$$\n\n这是克雷原题四个选项中的分支 C。",
+      "title": "带外力的三维 Navier–Stokes 全空间解失效"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-183322-2E68-WholeSpaceForcedNavierStokesBreakdown",
+  "review_scope": {
+    "boundary_cases": "The equations and energy bound include time zero, with the within-time derivative at zero and ordinary spatial derivatives on the whole space. Positive viscosity excludes zero, and the decay weights are at least one.",
+    "correspondence": {
+      "conclusion": "For those same witnesses, no jointly smooth velocity and pressure on the full nonnegative half-line satisfy the three equations and one uniform finite kinetic energy bound.",
+      "correspondence": "Unfolding the Lean predicates gives the component equations and the whole-space energy constraint. At each order the Fréchet derivative norm gives equivalent coordinate derivative bounds, and the square-integrability clause realizes finiteness of the energy integral.",
+      "definitions": "The fields are defined on real three-dimensional Euclidean space and the nonnegative time half-line. Divergence is the spatial Jacobian trace, and kinetic energy is the Lebesgue integral of squared Euclidean speed.",
+      "hypotheses": "For each positive viscosity the two witnesses must be a rapidly decaying smooth divergence-free initial field and a smooth force whose mixed derivatives decay rapidly in space and time.",
+      "reviewer": "site-review-w3It1sPTkYFW8QiGu96rKpvSEBxwPG36GKfKzDsQN0o",
+      "scope": "This proposition is the forced whole-space breakdown alternative (C). Fefferman supplies the original question, OpenAI’s Theorem 1.1 supplies the subsequent written result, and the pinned Formal Conjectures file supplies the formal statement.",
+      "source_statement": "Fefferman’s official Clay statement, printed page 2, alternative (C), invokes equations (1)–(7)."
+    },
+    "dependencies": "The frozen target uses Mathlib and its own predicates. The upstream Formal Conjectures declaration is used for statement comparison. Its placeholder proof supplies no proof of the frozen proposition.",
+    "domains": "The initial field takes every real three-dimensional spatial point, and the force, velocity and scalar pressure are used on the full product with the closed nonnegative time half-line.",
+    "nonvacuity": "Curls of smooth compactly supported vector potentials and compactly supported smooth force fields furnish admissible data. The zero datum and zero force admit the zero solution with finite energy, so admissibility alone does not imply breakdown.",
+    "preparer": "site-publication-8cfde9df4a96f6028bd09e21071642c6d9e4705b",
+    "reviewer": "site-review-w3It1sPTkYFW8QiGu96rKpvSEBxwPG36GKfKzDsQN0o",
+    "source_sha256": "bd06545c1dff52ce773ff2fff8a9ff51012a69560a36f7ce40c5c28f58acd401",
+    "target_digest": "4409449989d49fb15f71489b39810ea842edb126a9a4c0dc9e2b42b83453a122"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles L. Fefferman"
+    ],
+    "locator": "Page 2, alternative C, equations 1–7.",
+    "path": "README.md",
+    "prior_credit": "OpenAI, Finite Time Blowup for Navier–Stokes, Theorem 1.1, proves this whole-space alternative with zero initial velocity and a smooth force of compact space-time support.",
+    "revision": "8cfde9df4a96f6028bd09e21071642c6d9e4705b",
+    "sha256": "bd06545c1dff52ce773ff2fff8a9ff51012a69560a36f7ce40c5c28f58acd401"
+  },
+  "source_digest": "bd06545c1dff52ce773ff2fff8a9ff51012a69560a36f7ce40c5c28f58acd401",
+  "sources": {
+    "README.md": {
+      "sha256": "bd06545c1dff52ce773ff2fff8a9ff51012a69560a36f7ce40c5c28f58acd401"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\").\nYou may obtain a copy of the License at https://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software distributed under the License\nis distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.\nSee the License for the specific language governing permissions and limitations under the License.\n\nAdapted from https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Millennium/NavierStokes.lean.\nThis file specializes to dimension three and packages the definitions for one Clay alternative.\n-/\n\nopen ContDiff Set InnerProductSpace MeasureTheory EuclideanGeometry\nopen scoped Laplacian\n\nabbrev ClayNSSpace := EuclideanSpace ℝ (Fin 3)\n\ndef clayNSSpacetime : Set (ClayNSSpace × ℝ) :=\n  Set.univ ×ˢ Set.Ici (0 : ℝ)\n\ndef clayNSDivergenceFree (v : ClayNSSpace → ClayNSSpace) : Prop :=\n  ∀ x, (fderiv ℝ v x).trace ℝ ClayNSSpace = 0\n\ndef clayNSInitial (u₀ : ClayNSSpace → ClayNSSpace) : Prop :=\n  ContDiff ℝ ∞ u₀ ∧ clayNSDivergenceFree u₀\n\ndef clayNSClassicalSolution (ν : ℝ) (u₀ : ClayNSSpace → ClayNSSpace)\n    (f v : ClayNSSpace → ℝ → ClayNSSpace) (p : ClayNSSpace → ℝ → ℝ) : Prop :=\n  ContDiffOn ℝ ∞ (fun z : ClayNSSpace × ℝ => v z.1 z.2) clayNSSpacetime ∧\n  ContDiffOn ℝ ∞ (fun z : ClayNSSpace × ℝ => p z.1 z.2) clayNSSpacetime ∧\n  (∀ t ≥ 0, clayNSDivergenceFree (fun x => v x t)) ∧\n  (∀ x, v x 0 = u₀ x) ∧\n  ∀ x, ∀ t ≥ 0,\n    derivWithin (fun s => v x s) (Set.Ici 0) t + fderiv ℝ (fun y => v y t) x (v x t) =\n      ν • Δ (fun y => v y t) x - gradient (fun y => p y t) x + f x t\n\ndef clayNSWholeSpaceInitial (u₀ : ClayNSSpace → ClayNSSpace) : Prop :=\n  clayNSInitial u₀ ∧\n  ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x,\n    ‖iteratedFDeriv ℝ m u₀ x‖ ≤ C / Real.rpow (1 + ‖x‖) K\n\ndef clayNSWholeSpaceSolution (ν : ℝ) (u₀ : ClayNSSpace → ClayNSSpace)\n    (f : ClayNSSpace → ℝ → ClayNSSpace) : Prop :=\n  ∃ (v : ClayNSSpace → ℝ → ClayNSSpace) (p : ClayNSSpace → ℝ → ℝ),\n    clayNSClassicalSolution ν u₀ f v p ∧\n    ∃ E : ℝ, ∀ t ≥ 0,\n      MemLp (fun x => ‖v x t‖) 2 volume ∧ (∫ x : ClayNSSpace, ‖v x t‖ ^ 2) < E\n\ndef clayNSWholeSpaceForce (f : ClayNSSpace → ℝ → ClayNSSpace) : Prop :=\n  ContDiffOn ℝ ∞ (fun z : ClayNSSpace × ℝ => f z.1 z.2) clayNSSpacetime ∧\n  ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ∀ t ≥ 0,\n    ‖iteratedFDerivWithin ℝ m (fun z : ClayNSSpace × ℝ => f z.1 z.2)\n        clayNSSpacetime (x, t)‖ ≤ C / Real.rpow (1 + ‖x‖ + t) K\n\n/-- Clay Navier–Stokes alternative C. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ν : ℝ, 0 < ν →\n    ∃ (u₀ : ClayNSSpace → ClayNSSpace) (f : ClayNSSpace → ℝ → ClayNSSpace),\n      clayNSWholeSpaceInitial u₀ ∧ clayNSWholeSpaceForce f ∧ ¬ clayNSWholeSpaceSolution ν u₀ f\n",
+    "state": "preparing",
+    "target_digest": "4409449989d49fb15f71489b39810ea842edb126a9a4c0dc9e2b42b83453a122"
+  },
+  "target_id": "proposition"
+}
