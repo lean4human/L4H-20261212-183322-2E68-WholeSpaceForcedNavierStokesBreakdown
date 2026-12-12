@@ -24,6 +24,30 @@
           "value": "形式化合格的光滑外力能否使全空间上的动能一致有界全局光滑解不存在。"
         }
       },
+      "review": {
+        "boundary_cases": "The equations and energy bound include time zero, with the within-time derivative at zero and ordinary spatial derivatives on the whole space. Positive viscosity excludes zero, and the decay weights are at least one.",
+        "correspondence": {
+          "conclusion": "For those same witnesses, no jointly smooth velocity and pressure on the full nonnegative half-line satisfy the three equations and one uniform finite kinetic energy bound.",
+          "correspondence": "Unfolding the Lean predicates gives the component equations and the whole-space energy constraint. At each order the Fréchet derivative norm gives equivalent coordinate derivative bounds, and the square-integrability clause realizes finiteness of the energy integral.",
+          "definitions": "The fields are defined on real three-dimensional Euclidean space and the nonnegative time half-line. Divergence is the spatial Jacobian trace, and kinetic energy is the Lebesgue integral of squared Euclidean speed.",
+          "hypotheses": "For each positive viscosity the two witnesses must be a rapidly decaying smooth divergence-free initial field and a smooth force whose mixed derivatives decay rapidly in space and time.",
+          "reviewer": "site-review-w3It1sPTkYFW8QiGu96rKpvSEBxwPG36GKfKzDsQN0o",
+          "scope": "This proposition is the forced whole-space breakdown alternative (C). Fefferman supplies the original question, OpenAI’s Theorem 1.1 supplies the subsequent written result, and the pinned Formal Conjectures file supplies the formal statement.",
+          "source_statement": "Fefferman’s official Clay statement, printed page 2, alternative (C), invokes equations (1)–(7)."
+        },
+        "dependencies": "The frozen target uses Mathlib and its own predicates. The upstream Formal Conjectures declaration is used for statement comparison. Its placeholder proof supplies no proof of the frozen proposition.",
+        "domains": "The initial field takes every real three-dimensional spatial point, and the force, velocity and scalar pressure are used on the full product with the closed nonnegative time half-line.",
+        "evidence": {
+          "audit_sha256": "782b29930119dbdffa2046049fa8de2cc00196eb52d8e6c28ffcb2a642bb1ade",
+          "owner_pull_request": 1,
+          "proposal_sha256": "363e272fe31eae0a8cf1538db8f5f4bdf6f78f4ebaaa1438203bab6fcdf1c617"
+        },
+        "nonvacuity": "Curls of smooth compactly supported vector potentials and compactly supported smooth force fields furnish admissible data. The zero datum and zero force admit the zero solution with finite energy, so admissibility alone does not imply breakdown.",
+        "preparer": "site-publication-8cfde9df4a96f6028bd09e21071642c6d9e4705b",
+        "reviewer": "site-review-w3It1sPTkYFW8QiGu96rKpvSEBxwPG36GKfKzDsQN0o",
+        "source_sha256": "bd06545c1dff52ce773ff2fff8a9ff51012a69560a36f7ce40c5c28f58acd401",
+        "target_digest": "4409449989d49fb15f71489b39810ea842edb126a9a4c0dc9e2b42b83453a122"
+      },
       "source": {
         "authors": [
           "Charles L. Fefferman"
@@ -34,7 +58,7 @@
         "revision": "8cfde9df4a96f6028bd09e21071642c6d9e4705b",
         "sha256": "bd06545c1dff52ce773ff2fff8a9ff51012a69560a36f7ce40c5c28f58acd401"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4409449989d49fb15f71489b39810ea842edb126a9a4c0dc9e2b42b83453a122"
     }
   }
