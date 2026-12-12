@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-183322-2E68-WholeSpaceForcedNavierStokesBreakdown",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every viscosity $\\nu>0$, exhibit an admissible initial velocity $u_0$ and external force $f$ for which there is no global smooth whole-space solution with uniformly bounded kinetic energy.\n\nWrite $u_0(x)$ for the initial velocity, $f(x,t)$ for the external force, $u(x,t)\\in\\mathbb{R}^3$ for the velocity and $p(x,t)\\in\\mathbb{R}$ for the pressure. For $x\\in\\mathbb{R}^3$ and $t\\ge 0$, the equations and initial condition are\n\n$$\n\\partial_t u+(u\\cdot\\nabla_x)u=\\nu\\Delta_x u-\\nabla_x p+f,\\qquad\n\\nabla_x\\cdot u=0,\\qquad u(x,0)=u_0(x).\n$$\n\nHere $\\Delta_x$ is the spatial Laplacian applied to each velocity component. A global smooth solution has $u,p\\in C^\\infty(\\mathbb{R}^3\\times[0,\\infty))$, with smoothness up to $t=0$.\n\nThe whole-space solution must also have uniformly bounded kinetic energy. There must be a finite constant $E$ with\n$$\n\\int_{\\mathbb{R}^3}\\lvert u(x,t)\\rvert^2\\,dx<E \\quad\\text{for all }t\\ge 0.\n$$\n\nThis statement is alternative C of the four alternatives in the Clay problem.",
+          "title": "Breakdown of forced three-dimensional Navier–Stokes solutions on the whole space",
+          "value": "This target checks whether admissible smooth forcing can prevent global smooth evolution in the uniformly bounded energy class on the whole space."
+        },
+        "zh": {
+          "statement": "对每个黏性系数 $\\nu>0$，构造满足下述条件的初始速度 $u_0$ 和外力 $f$，使得全空间上不存在动能一致有界的全局光滑解。\n\n记 $u_0(x)$ 为初始速度，$f(x,t)$ 为外力，$u(x,t)\\in\\mathbb{R}^3$ 为速度，$p(x,t)\\in\\mathbb{R}$ 为压力。对 $x\\in\\mathbb{R}^3$ 和 $t\\ge 0$，方程与初始条件为\n\n$$\n\\partial_t u+(u\\cdot\\nabla_x)u=\\nu\\Delta_x u-\\nabla_x p+f,\\qquad\n\\nabla_x\\cdot u=0,\\qquad u(x,0)=u_0(x).\n$$\n\n其中 $\\Delta_x$ 对速度的各分量施加空间拉普拉斯算子。全局光滑解满足 $u,p\\in C^\\infty(\\mathbb{R}^3\\times[0,\\infty))$，光滑性包括 $t=0$。\n\n全空间解还须满足动能一致有界。存在有限常数 $E$，使得\n$$\n\\int_{\\mathbb{R}^3}\\lvert u(x,t)\\rvert^2\\,dx<E \\quad(t\\ge 0)\n$$\n\n这是克雷原题四个选项中的分支 C。",
+          "title": "带外力的三维 Navier–Stokes 全空间解失效",
+          "value": "形式化合格的光滑外力能否使全空间上的动能一致有界全局光滑解不存在。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Charles L. Fefferman"
+        ],
+        "locator": "Page 2, alternative C, equations 1–7.",
+        "path": "README.md",
+        "prior_credit": "OpenAI, Finite Time Blowup for Navier–Stokes, Theorem 1.1, proves this whole-space alternative with zero initial velocity and a smooth force of compact space-time support.",
+        "revision": "37edafc3bf359e47a87930fba89c4313338e28b8",
+        "sha256": "39af9023cbddb1b7a6ee23f4dcca7e796dabf2bbbcb540d9f047d2b9594a3c3d"
+      },
+      "state": "preparing",
+      "target_digest": "4409449989d49fb15f71489b39810ea842edb126a9a4c0dc9e2b42b83453a122"
+    }
+  }
 }
