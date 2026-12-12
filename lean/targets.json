@@ -31,8 +31,8 @@
         "locator": "Page 2, alternative C, equations 1–7.",
         "path": "README.md",
         "prior_credit": "OpenAI, Finite Time Blowup for Navier–Stokes, Theorem 1.1, proves this whole-space alternative with zero initial velocity and a smooth force of compact space-time support.",
-        "revision": "37edafc3bf359e47a87930fba89c4313338e28b8",
-        "sha256": "39af9023cbddb1b7a6ee23f4dcca7e796dabf2bbbcb540d9f047d2b9594a3c3d"
+        "revision": "8cfde9df4a96f6028bd09e21071642c6d9e4705b",
+        "sha256": "bd06545c1dff52ce773ff2fff8a9ff51012a69560a36f7ce40c5c28f58acd401"
       },
       "state": "preparing",
       "target_digest": "4409449989d49fb15f71489b39810ea842edb126a9a4c0dc9e2b42b83453a122"
